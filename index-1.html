@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عنوان البحث</title>
+  <style>
+    :root {
+      --bg: #eef3f5;
+      --surface: #ffffff;
+      --text: #1f2d36;
+      --heading: #0f4c5c;
+      --accent: #0f6e7c;
+      --line: #cfdde2;
+    }
+
+    body.dark {
+      --bg: #10191f;
+      --surface: #19262e;
+      --text: #e4edf0;
+      --heading: #8fd3dc;
+      --accent: #17707d;
+      --line: #31454f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      transition: background-color .3s, color .3s;
+    }
+
+    header {
+      background: #0f4c5c;
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+
+    header h1 {
+      color: #fff;
+      margin: 0;
+    }
+
+    header p {
+      margin: .5rem 0 0;
+    }
+
+    main,
+    body>section,
+    body>div:not(.controls) {
+      max-width: 850px;
+      margin-inline: auto;
+    }
+
+    main {
+      padding: 1.5rem 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--heading);
+      line-height: 1.4;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--heading);
+      margin-top: 0;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: .4rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--heading);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-block: 1.25rem;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1rem auto;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: 1rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: .6rem;
+      text-align: start;
+    }
+
+    th {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    a {
+      color: var(--heading);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem;
+    }
+
+    button {
+      font: inherit;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: .55rem 1.25rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.15);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--heading);
+      outline-offset: 2px;
+    }
+
+    #welcomeMsg {
+      text-align: center;
+      font-weight: bold;
+      color: var(--heading);
+      min-height: 1.8em;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      section {
+        padding: 1rem;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>عنوان البحث</h1>
+    <p>إعداد: اكتب اسمك هنا</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button type="button" id="welcomeBtn">رسالة ترحيب</button>
+      <button type="button" id="themeBtn">الوضع الليلي</button>
+      <button type="button" id="toggleBtn">إخفاء المراجع</button>
+    </div>
+    <p id="welcomeMsg" aria-live="polite"></p>
+
+    <section>
+      <h2>المقدمة</h2>
+      <p>ضع هنا مقدمة البحث.</p>
+    </section>
+
+    <section>
+      <h2>محتوى البحث</h2>
+      <p>ضع هنا محتوى البحث.</p>
+      <table>
+        <tr>
+          <th>العنصر</th>
+          <th>الوصف</th>
+        </tr>
+        <tr>
+          <td>مثال 1</td>
+          <td>وصف مختصر</td>
+        </tr>
+        <tr>
+          <td>مثال 2</td>
+          <td>وصف مختصر</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="extra">
+      <h2>المراجع</h2>
+      <ul>
+        <li>اكتب المرجع الأول</li>
+        <li>اكتب المرجع الثاني</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const welcomeBtn = document.getElementById("welcomeBtn");
+    const welcomeMsg = document.getElementById("welcomeMsg");
+    const themeBtn = document.getElementById("themeBtn");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const extra = document.getElementById("extra");
+
+
+    if (welcomeBtn && welcomeMsg) {
+      welcomeBtn.addEventListener("click", () => {
+        welcomeMsg.textContent = "أهلاً بك! نتمنى لك قراءة ممتعة ومفيدة.";
+      });
+    }
+
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("dark");
+        themeBtn.textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+      });
+    }
+
+
+    if (toggleBtn && extra) {
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = extra.classList.toggle("hidden");
+        toggleBtn.textContent = isHidden ? "إظهار المراجع" : "إخفاء المراجع";
+      });
+    }
+  </script>
+</body>
+
+</html>
